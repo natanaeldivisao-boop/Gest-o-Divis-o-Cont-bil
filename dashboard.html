@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <title>Divisao Contabil - Dashboard</title>
+</head>
+<body>
+<div id="sidebar-container"></div>
+<div class="main">
+
+  <div class="header">
+    <h1>Gestão Empresarial — Divisão Contábil</h1>
+    <p style="color:var(--texto-suave)">Indicadores de Performance e Detalhamento Completo de Clientes</p>
+  </div>
+
+  <!-- Filtros de período -->
+  <div class="table-container" style="margin-bottom:30px;padding:20px;">
+    <h3 style="font-size:.85rem;color:var(--texto-suave);text-transform:uppercase;margin:0 0 15px;">Filtros e Pesquisa</h3>
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <label style="font-weight:600;font-size:.9rem;color:var(--azul-primario);">Mês:</label>
+        <select id="selMes" onchange="recarregar()" style="padding:8px 15px;border-radius:20px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">
+          <option>Janeiro</option><option>Fevereiro</option><option>Março</option>
+          <option>Abril</option><option>Maio</option><option>Junho</option>
+          <option>Julho</option><option>Agosto</option><option>Setembro</option>
+          <option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <label style="font-weight:600;font-size:.9rem;color:var(--azul-primario);">Ano:</label>
+        <select id="selAno" onchange="recarregar()" style="padding:8px 15px;border-radius:20px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;">
+          <option>2024</option><option>2025</option><option>2026</option><option>2027</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:280px;">
+        <label style="font-weight:600;font-size:.9rem;color:var(--azul-primario);">Buscar:</label>
+        <input type="text" id="pesquisa" placeholder="Nome da empresa..." oninput="filtrarTabela()"
+               style="flex:1;padding:8px 15px;border-radius:20px;border:1px solid #cbd5e1;">
+        <a href="dashboard.html" style="font-size:.8rem;color:var(--texto-suave);text-decoration:none;">Limpar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs + Gráfico -->
+  <div class="dash-row">
+    <div class="kpi-col" id="kpiCol"></div>
+    <div class="chart-col">
+      <h3 id="chartTitle" style="font-size:.85rem;color:var(--azul-primario);text-transform:uppercase;margin-bottom:15px;text-align:center;width:100%;"></h3>
+      <canvas id="grafico" style="width:100%;"></canvas>
+    </div>
+  </div>
+
+  <!-- Grid regime -->
+  <div class="kpi-grid" id="regimeGrid" style="margin-bottom:30px;"></div>
+
+  <!-- Tabela empresas -->
+  <div class="table-container" style="margin-top:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:15px;">
+      <h2 style="font-size:1.1rem;color:var(--azul-primario);margin:0;">Lista de Empresas (Cadastro)</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <select id="fAti" onchange="filtrarTabela()" style="font-size:.75rem;padding:5px;border-radius:5px;border:1px solid #cbd5e1;"><option value="">ATIVIDADE</option></select>
+        <select id="fCla" onchange="filtrarTabela()" style="font-size:.75rem;padding:5px;border-radius:5px;border:1px solid #cbd5e1;"><option value="">CLASSIFICAÇÃO</option></select>
+        <select id="fReg" onchange="filtrarTabela()" style="font-size:.75rem;padding:5px;border-radius:5px;border:1px solid #cbd5e1;"><option value="">REGIME</option></select>
+        <select id="fDp"  onchange="filtrarTabela()" style="font-size:.75rem;padding:5px;border-radius:5px;border:1px solid #cbd5e1;"><option value="">DP (FOLHA)</option></select>
+        <select id="fSvc" onchange="filtrarTabela()" style="font-size:.75rem;padding:5px;border-radius:5px;border:1px solid #cbd5e1;"><option value="">SERVIÇO</option></select>
+        <select id="fGdo" onchange="filtrarTabela()" style="font-size:.75rem;padding:5px;border-radius:5px;border:1px solid #cbd5e1;"><option value="">ADICIONAIS GDOOR</option></select>
+        <select id="fRes" onchange="filtrarTabela()" style="font-size:.75rem;padding:5px;border-radius:5px;border:1px solid #cbd5e1;"><option value="">RESPONSÁVEL</option></select>
+        <a href="dashboard.html" style="font-size:.7rem;color:var(--texto-suave);align-self:center;text-decoration:underline;">Limpar Filtros</a>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr>
+          <th>CÓDIGO</th><th>CLIENTE</th><th>CNPJ</th><th>CONTRATO</th>
+          <th>ATIVIDADE</th><th>CLASSIFICAÇÃO</th><th>REGIME</th>
+          <th>DP (FOLHA)</th><th>SERVIÇO CONTRATADO</th><th>ADICIONAIS GDOOR</th><th>RESPONSÁVEL</th>
+        </tr></thead>
+        <tbody id="tabelaEmpresas"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

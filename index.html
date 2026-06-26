@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divisao Contabil - Login</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:Arial,sans-serif;background:#f0f2f5;display:flex;
+         justify-content:center;align-items:center;height:100vh;}
+    .card{background:#fff;padding:40px;border-radius:8px;
+          box-shadow:0 4px 20px rgba(0,0,0,.1);width:100%;max-width:400px;text-align:center;}
+    h1{color:#0b1c3d;margin-bottom:5px;font-size:1.5rem;}
+    .sub{color:#6b7280;font-size:.9rem;margin-bottom:25px;}
+    input{width:100%;padding:12px;margin-bottom:15px;border:1px solid #d1d5db;
+          border-radius:6px;font-size:.9rem;box-sizing:border-box;}
+    button{width:100%;padding:12px;background:#0b1c3d;color:#fff;
+           border:none;border-radius:6px;font-size:.9rem;cursor:pointer;font-family:inherit;}
+    button:disabled{opacity:.6;cursor:not-allowed;}
+    .msg-erro{background:#fee2e2;color:#991b1b;padding:10px;border-radius:6px;
+              margin-bottom:14px;font-size:.85rem;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="static/Logo2.jpg" alt="Divisao Contabil"
+         style="width:180px;margin-bottom:15px;display:block;margin-left:auto;margin-right:auto;"
+         onerror="this.style.display='none'">
+    <h1>DIVISAO CONTABIL</h1>
+    <div class="sub">Acesse o sistema</div>
+    <div id="msg" style="display:none;"></div>
+    <input type="text"     id="nome"  placeholder="Usuario" autocomplete="username">
+    <input type="password" id="senha" placeholder="Senha"   autocomplete="current-password">
+    <button id="btnLogin" onclick="fazerLogin()">Entrar</button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    if (getSession()) window.location.href = 'empresas.html';
+
+    async function fazerLogin() {
+      const nome  = document.getElementById('nome').value.trim();
+      const senha = document.getElementById('senha').value.trim();
+      const btn   = document.getElementById('btnLogin');
+      const msg   = document.getElementById('msg');
+      msg.style.display = 'none';
+      if (!nome || !senha) { showErro('Preencha usuário e senha.'); return; }
+      setLoading(btn, true);
+      try {
+        const senhaHash = await hashPwd(senha);
+        const data = await apiPost('login', { nome, senhaHash });
+        setSession(data);
+        window.location.href = 'empresas.html';
+      } catch(err) {
+        showErro(err.message);
+      } finally { setLoading(btn, false); }
+    }
+
+    function showErro(m) {
+      const el = document.getElementById('msg');
+      el.textContent = m; el.className = 'msg-erro'; el.style.display = 'block';
+    }
+
+    document.addEventListener('keydown', e => { if(e.key==='Enter') fazerLogin(); });
+  </script>
+</body>
+</html>

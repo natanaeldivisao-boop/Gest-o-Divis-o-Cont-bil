@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Divisao Contabil - Empresas</title>
+</head>
+<body>
+<div id="sidebar-container"></div>
+<div class="main">
+  <div class="header">
+    <h1>Empresas Cadastradas</h1>
+    <p id="totalInfo" style="color:var(--texto-suave);"></p>
+  </div>
+  <div class="table-container">
+    <form style="margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap;" onsubmit="return false;">
+      <select id="fAti"><option value="">Atividade</option></select>
+      <select id="fCla"><option value="">Classificacao</option></select>
+      <select id="fReg"><option value="">Regime</option></select>
+      <select id="fRes"><option value="">Responsavel</option></select>
+      <select id="fSvc"><option value="">Servico</option></select>
+      <select id="fDp"><option value="">DP</option></select>
+      <input type="text" id="pesquisa" placeholder="Buscar..." oninput="filtrar()">
+      <button type="button" onclick="filtrar()">Filtrar</button>
+      <button type="button" onclick="limparFiltros()" style="background:#ef4444;color:#fff;padding:8px 16px;border:none;border-radius:20px;cursor:pointer;font-weight:600;">Limpar</button>
+    </form>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr>
+          <th>Codigo</th><th>Cliente</th><th>CNPJ</th><th>Atividade</th>
+          <th>Classificacao</th><th>Servico</th><th>Regime</th>
+          <th>Responsavel</th><th>Informacoes Adicionais</th><th>Acoes</th>
+        </tr></thead>
+        <tbody id="tabelaEmpresas"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/empresas.js"></script>
+</body>
+</html>

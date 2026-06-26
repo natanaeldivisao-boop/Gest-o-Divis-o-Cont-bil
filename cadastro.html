@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Divisao Contabil - Cadastro</title>
+  <style>
+    .card-form{background:#fff;padding:30px;border-radius:12px;
+               box-shadow:0 4px 20px rgba(0,0,0,.08);width:100%;max-width:800px;}
+    .header-form{color:#001f3f;margin-bottom:25px;text-align:center;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .form-group{display:flex;flex-direction:column;margin-bottom:5px;}
+    .form-group label{font-weight:600;margin-bottom:5px;font-size:.9rem;color:#333;}
+    .form-group input,.form-group select,.form-group textarea
+      {padding:10px;border:1px solid #ccc;border-radius:6px;font-size:1rem;font-family:inherit;}
+    .form-group textarea{resize:vertical;}
+    .btn-salvar{background:#001f3f;color:#fff;padding:12px;border:none;border-radius:6px;
+               cursor:pointer;font-size:1rem;margin-top:20px;width:100%;transition:background .3s;}
+    .btn-salvar:hover{background:#0b2a5c;}
+    .btn-salvar:disabled{opacity:.6;cursor:not-allowed;}
+    .footer-link{display:block;text-align:center;margin-top:20px;color:#001f3f;
+                 text-decoration:none;font-size:.9rem;}
+    @media(max-width:600px){.grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body style="background:#f4f7f6;margin:0;padding:0;">
+<div id="sidebar-container"></div>
+<div class="main" style="display:flex;justify-content:center;align-items:flex-start;padding-top:40px;">
+<div class="card-form">
+  <h2 class="header-form">Cadastro de Cliente</h2>
+  <div id="msg" style="display:none;margin-bottom:15px;"></div>
+  <div class="grid">
+    <div class="form-group">
+      <label>Código *</label>
+      <input type="text" id="codigo" placeholder="Ex: 001">
+    </div>
+    <div class="form-group">
+      <label>Nome do Cliente *</label>
+      <input type="text" id="cliente" placeholder="Razão social">
+    </div>
+    <div class="form-group">
+      <label>CNPJ</label>
+      <input type="text" id="cnpj" placeholder="00.000.000/0000-00">
+    </div>
+    <div class="form-group">
+      <label>Nº do Contrato</label>
+      <input type="text" id="contrato">
+    </div>
+    <div class="form-group">
+      <label>Classificação</label>
+      <select id="classificacao">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Responsável Fiscal</label>
+      <input type="text" id="responsavel">
+    </div>
+    <div class="form-group">
+      <label>Atividade</label>
+      <select id="atividade">
+        <option>Supermercado</option><option>Farmacia</option>
+        <option>Serviços Veterinários</option><option>Serviços Médicos</option>
+        <option>Serviços de Marketing</option><option>Vistorias Automotivas</option>
+        <option>Autopeças</option><option>Comercio de Utilidades</option>
+        <option>Construtora</option><option>Perfumaria</option>
+        <option>Distribuidora de Gás</option><option>Panificadora</option>
+        <option>Academia</option><option>Clínica Médica</option>
+        <option>Clínica Ofalmológica</option><option>Posto de Combustíveis</option>
+        <option>Agronegócio</option><option>Comércio de Eletrônicos</option>
+        <option>Confecções</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Serviço Contratado</label>
+      <select id="servico">
+        <option>Contabilidade</option>
+        <option>Gdoor</option>
+        <option>Contabilidade e Gdoor</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Adicionais GDOOR</label>
+      <select id="gdoor">
+        <option>Sem Adicional</option>
+        <option>Lançamento de Compras</option>
+        <option>Vendas</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Regime Tributário</label>
+      <select id="regime">
+        <option>Lucro Real</option>
+        <option>Lucro Presumido</option>
+        <option>Simples Nacional</option>
+        <option>M.E.I.</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>DP (Folha)</label>
+      <select id="dp">
+        <option>Sim</option>
+        <option>Não</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Honorários</label>
+      <input type="text" id="honorarios" placeholder="0,00">
+    </div>
+    <div class="form-group" style="grid-column:1/-1;">
+      <label>INFORMAÇÕES ADICIONAIS</label>
+      <textarea id="informacoes_adicionais" rows="3"
+        placeholder="Observações, anotações, informações complementares..."></textarea>
+    </div>
+    <div class="form-group">
+      <button class="btn-salvar" id="btnSalvar" onclick="salvar()">Salvar</button>
+      <a href="dashboard.html" class="footer-link">Voltar ao Dashboard</a>
+    </div>
+  </div>
+</div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cadastro.js"></script>
+</body>
+</html>

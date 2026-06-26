@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Divisao Contabil - Honorários</title>
+</head>
+<body>
+<div id="sidebar-container"></div>
+<div class="main">
+  <div class="header">
+    <h1>Gestão de Honorários Mensais</h1>
+    <p style="color:var(--texto-suave)">Controle de mensalidades recorrentes geradas a partir do cadastro de clientes</p>
+  </div>
+
+  <div class="table-container" style="margin-bottom:20px;">
+    <h3 style="margin-top:0;font-size:1rem;">Filtros de Competência</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:end;">
+      <div>
+        <label style="display:block;margin-bottom:8px;font-size:.85rem;font-weight:600;">Mês</label>
+        <select id="selMes" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;">
+          <option>Janeiro</option><option>Fevereiro</option><option>Março</option>
+          <option>Abril</option><option>Maio</option><option>Junho</option>
+          <option>Julho</option><option>Agosto</option><option>Setembro</option>
+          <option>Outubro</option><option>Novembro</option><option>Dezembro</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;margin-bottom:8px;font-size:.85rem;font-weight:600;">Ano</label>
+        <input type="number" id="inputAno" min="2020" max="2035"
+               style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;">
+      </div>
+      <button onclick="recarregar()"
+        style="background:var(--azul-primario);color:#fff;border:none;padding:10px 25px;
+               border-radius:8px;cursor:pointer;font-weight:600;">Filtrar</button>
+    </div>
+  </div>
+
+  <div id="msg" style="display:none;margin-bottom:15px;"></div>
+
+  <div class="table-container">
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr>
+          <th>CLIENTE</th><th>REFERÊNCIA</th><th>VALOR PREVISTO</th><th>STATUS</th><th>AÇÃO</th>
+        </tr></thead>
+        <tbody id="tabelaHon"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/honorarios.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Divisao Contabil - Usuarios</title>
+  <style>
+    .usuario-layout{display:flex;gap:30px;flex-wrap:wrap;}
+    .usuario-form-col{width:35%;min-width:280px;}
+    .usuario-lista-col{flex:1;min-width:320px;}
+    .usuario-lista-col table{width:100%;border-collapse:collapse;margin-top:15px;}
+    .usuario-lista-col th,.usuario-lista-col td{padding:12px;text-align:left;border-bottom:1px solid #e5e7eb;font-size:.85rem;}
+    .usuario-lista-col th{font-size:.75rem;color:#6b7280;text-transform:uppercase;}
+    .btn-editar{background:#0b1c3d;color:#fff;border:none;padding:6px 14px;border-radius:4px;font-size:.8rem;cursor:pointer;}
+    .btn-editar:hover{opacity:.85;}
+    .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:999;}
+    .modal-box{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+               background:#fff;padding:30px;border-radius:12px;z-index:1000;
+               width:450px;max-width:90%;box-shadow:0 10px 25px rgba(0,0,0,.2);}
+    .modal-box h2{color:#0b1c3d;margin:0 0 20px;}
+    .modal-box label{display:block;margin-bottom:6px;font-weight:600;color:#0b1c3d;font-size:.85rem;}
+    .modal-box input,.modal-box select,.modal-box textarea{
+      width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;
+      box-sizing:border-box;margin-bottom:15px;font-size:.9rem;font-family:inherit;}
+    .modal-box .dica{font-size:.75rem;color:#6b7280;margin-top:-10px;margin-bottom:15px;}
+    .modal-botoes{display:flex;gap:10px;}
+    .fg-user{margin-bottom:15px;}
+    .fg-user label{display:block;margin-bottom:6px;font-weight:600;color:#0b1c3d;font-size:.85rem;}
+    .fg-user input,.fg-user select,.fg-user textarea{
+      width:100%;padding:10px;border:1px solid #d1d5db;border-radius:6px;
+      box-sizing:border-box;font-size:.9rem;font-family:inherit;}
+  </style>
+</head>
+<body>
+<div id="sidebar-container"></div>
+<div class="main">
+  <div class="header"><h1>Cadastro de Usuario</h1></div>
+  <div id="msg" style="display:none;margin-bottom:15px;"></div>
+
+  <div class="usuario-layout">
+    <!-- Formulário novo usuário -->
+    <div class="table-container usuario-form-col">
+      <div class="fg-user">
+        <label>USUARIO</label>
+        <input type="text" id="novoNome">
+      </div>
+      <div class="fg-user">
+        <label>SENHA</label>
+        <input type="password" id="novaSenha">
+      </div>
+      <div class="fg-user">
+        <label>NIVEL</label>
+        <select id="novoNivel">
+          <option value="chave">Chave</option>
+          <option value="padrao" selected>Padrao</option>
+        </select>
+      </div>
+      <div class="fg-user">
+        <label>PERMISSOES</label>
+        <input type="text" id="novasPermissoes" placeholder="ex: empresas,honorarios">
+        <div style="font-size:.7rem;color:#6b7280;margin-top:3px;">Separado por virgula. Deixe em branco se for chave.</div>
+      </div>
+      <button onclick="addUsuario()"
+        style="background:#0b1c3d;color:#fff;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;font-family:inherit;">
+        Cadastrar
+      </button>
+    </div>
+
+    <!-- Lista de usuários -->
+    <div class="table-container usuario-lista-col">
+      <div style="font-weight:600;color:#0b1c3d;font-size:.9rem;margin-bottom:15px;">Usuarios Cadastrados</div>
+      <table>
+        <thead><tr>
+          <th>NOME</th><th>SENHA</th><th>NIVEL</th><th>PERMISSOES</th><th>ACOES</th>
+        </tr></thead>
+        <tbody id="tabelaUsuarios"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal editar -->
+<div id="modal-overlay" class="modal-overlay" onclick="fecharModal()"></div>
+<div id="modal-box" class="modal-box">
+  <h2>Editar Usuario</h2>
+  <input type="hidden" id="editLinha">
+  <label>USUARIO</label>
+  <input type="text" id="editNome">
+  <label>SENHA</label>
+  <input type="password" id="editSenha" placeholder="Deixe em branco para manter a atual">
+  <label>NIVEL</label>
+  <select id="editNivel">
+    <option value="chave">Chave</option>
+    <option value="padrao">Padrao</option>
+  </select>
+  <label>PERMISSOES</label>
+  <textarea id="editPermissoes" rows="3" placeholder="empresas,honorarios,receitas_extras"></textarea>
+  <div class="dica">Separe por virgula. Para usuario chave, deixe em branco.</div>
+  <div class="modal-botoes">
+    <button onclick="salvarEdicao()"
+      style="background:#0b1c3d;color:#fff;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;font-family:inherit;">Salvar</button>
+    <button onclick="fecharModal()"
+      style="background:#dc3545;color:#fff;border:none;padding:12px 24px;border-radius:6px;cursor:pointer;font-family:inherit;">Cancelar</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/usuario.js"></script>
+</body>
+</html>
